@@ -15,6 +15,28 @@ We've modified the app to start up the server and perform a single HTTP request 
 
 ### What does JitBench Measure?
 
+JitBench measures the cold start time (including the first request) as well as some basic steady-state throughput. All of the measurements are conducted by performing HTTP requests over the loopback interface (single threaded).
+
+Typical output looks like:
+```
+> dotnet .\MusicStore.dll
+Server started in 687ms
+
+Starting request to http://localhost:5000
+Response: OK
+Request took 2846ms
+
+Cold start time (server start + first request time): 3533ms
+
+
+Running 100 requests
+Steadystate min response time: 3ms
+Steadystate max response time: 11ms
+Steadystate average response time: 3ms
+
+ASP.NET loaded from store
+```
+
 ## FAQ
 
 ### What about x86?
